@@ -1,0 +1,41 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix allen: <https://w3id.org/itm-krr/allen#> .
+@prefix rcc: <https://purl.org/region/rcc8/> .
+@prefix places: <https://w3id.org/itm-krr/places#> .
+@prefix cap: <http://purl.org/capability/ontology/> .
+@prefix mont: <http://purl.org/machine/ontology/> .
+@prefix ev: <https://w3id.org/itm-krr/events#> .
+@prefix itin: <https://w3id.org/itm-krr/itineraries#> .
+@prefix itm: <https://w3id.org/itm-krr/data/itmfactory#> .
+
+places:Place a owl:Class ;
+    rdfs:label "place"@en ;
+    rdfs:comment "A location of the factory or building."@en ;
+    rdfs:subClassOf rcc:Region .
+places:Building a owl:Class ;
+    rdfs:label "building"@en ;
+    rdfs:comment "A whole building."@en ;
+    rdfs:subClassOf places:Place .
+places:Room a owl:Class ;
+    rdfs:label "room"@en ;
+    rdfs:comment "A closed room."@en ;
+    rdfs:subClassOf places:Place .
+places:Corridor a owl:Class ;
+    rdfs:label "corridor"@en ;
+    rdfs:comment "A passage used to move."@en ;
+    rdfs:subClassOf places:Place .
+places:Staircase a owl:Class ;
+    rdfs:label "staircase"@en ;
+    rdfs:comment "Stairs between floors."@en ;
+    rdfs:subClassOf places:Place .
+places:Workstation a owl:Class ;
+    rdfs:label "workstation"@en ;
+    rdfs:comment "Area where a machine works."@en ;
+    rdfs:subClassOf places:Place .
+places:Storage a owl:Class ;
+    rdfs:label "storage"@en ;
+    rdfs:comment "Area where objects are stored."@en ;
+    rdfs:subClassOf places:Place .

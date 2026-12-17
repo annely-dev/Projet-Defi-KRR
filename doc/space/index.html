@@ -1,0 +1,17 @@
+<meta charset="utf-8"><style>body{font-family:sans-serif;max-width:60em;margin:2em auto}td,th{border:1px solid #ccc;padding:4px;text-align:left;vertical-align:top}table{border-collapse:collapse}</style>
+<h1>Module: space</h1>
+<p>Regions are related with RCC8. partOf and o group the relations we need to answer questions.</p>
+<table><tr><th>Term</th><th>Label</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><code>rcc:Region</code></td><td>region</td><td>A part of space.</td><td><code></code></td></tr>
+<tr><td><code>rcc:dc</code></td><td>dc</td><td>Disconnected: no contact.</td><td><code>itm:VL10 rcc:dc itm:DX10Area</code></td></tr>
+<tr><td><code>rcc:ec</code></td><td>ec</td><td>Externally connected: they only touch.</td><td><code>itm:Corridor2F rcc:ec itm:Room224</code></td></tr>
+<tr><td><code>rcc:eq</code></td><td>eq</td><td>Same region.</td><td><code>itm:Aisle rcc:eq itm:AgvLane</code></td></tr>
+<tr><td><code>rcc:ntpp</code></td><td>ntpp</td><td>Inside the other without touching its border.</td><td><code>itm:Aisle rcc:ntpp itm:Factory</code></td></tr>
+<tr><td><code>rcc:ntppi</code></td><td>ntppi</td><td>Inverse of ntpp.</td><td><code>itm:Factory rcc:ntppi itm:VL10</code></td></tr>
+<tr><td><code>rcc:o</code></td><td>o</td><td>The two regions share some space.</td><td><code>deduced by the rules</code></td></tr>
+<tr><td><code>rcc:partOf</code></td><td>part of</td><td>The first region is inside the second.</td><td><code>deduced by the rules</code></td></tr>
+<tr><td><code>rcc:po</code></td><td>po</td><td>Partial overlap.</td><td><code>itm:Aisle rcc:po itm:SafetyZone</code></td></tr>
+<tr><td><code>rcc:tpp</code></td><td>tpp</td><td>Inside the other and touching its border.</td><td><code>itm:DX10Zone rcc:tpp itm:DX10Area</code></td></tr>
+<tr><td><code>rcc:tppi</code></td><td>tppi</td><td>Inverse of tpp.</td><td><code>itm:DX10Area rcc:tppi itm:DX10Zone</code></td></tr>
+</table>
+<p><a href="../index.html">Back</a></p>

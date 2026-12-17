@@ -1,0 +1,21 @@
+<meta charset="utf-8"><style>body{font-family:sans-serif;max-width:60em;margin:2em auto}td,th{border:1px solid #ccc;padding:4px;text-align:left;vertical-align:top}table{border-collapse:collapse}</style>
+<h1>Module: machines</h1>
+<p>Machines, robots, tools and how they are connected.</p>
+<table><tr><th>Term</th><th>Label</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><code>mont:Connection</code></td><td>connection</td><td>A cable, conveyor or screw linking connection points.</td><td><code>itm:Conveyor a mont:Connection</code></td></tr>
+<tr><td><code>mont:ConnectionPoint</code></td><td>connection point</td><td>A slot, port or area where a system can be connected.</td><td><code>itm:DoserIn a mont:ConnectionPoint</code></td></tr>
+<tr><td><code>mont:Machine</code></td><td>machine</td><td>A system that performs functions.</td><td><code>itm:Doser a mont:Machine</code></td></tr>
+<tr><td><code>mont:MobileRobot</code></td><td>mobile robot</td><td>A robot that can move.</td><td><code>itm:AGV1 a mont:MobileRobot</code></td></tr>
+<tr><td><code>mont:ProductionLine</code></td><td>production line</td><td>A sequence of machines.</td><td><code>itm:Line1 a mont:ProductionLine</code></td></tr>
+<tr><td><code>mont:Robot</code></td><td>robot</td><td>A programmable machine.</td><td><code>itm:Arm a mont:Robot</code></td></tr>
+<tr><td><code>mont:Tool</code></td><td>tool</td><td>Equipment used by a machine.</td><td><code>itm:Gripper a mont:Tool</code></td></tr>
+<tr><td><code>mont:Workpiece</code></td><td>workpiece</td><td>An object being produced or carried.</td><td><code>itm:Part a mont:Workpiece</code></td></tr>
+<tr><td><code>mont:connects</code></td><td>connects</td><td>A connection is plugged into this connection point.</td><td><code>itm:Conveyor mont:connects itm:DoserIn</code></td></tr>
+<tr><td><code>mont:equippedWith</code></td><td>equipped with</td><td>A machine carries this tool.</td><td><code>itm:AGV1 mont:equippedWith itm:Gripper</code></td></tr>
+<tr><td><code>mont:feeds</code></td><td>feeds</td><td>The second machine is directly downstream of the first.</td><td><code>deduced by the rules</code></td></tr>
+<tr><td><code>mont:hasConnectionPoint</code></td><td>has connection point</td><td>A system has this connection point.</td><td><code>deduced by the rules</code></td></tr>
+<tr><td><code>mont:hasInputArea</code></td><td>has input area</td><td>Area where objects enter the machine.</td><td><code>itm:Doser mont:hasInputArea itm:DoserIn</code></td></tr>
+<tr><td><code>mont:hasMachine</code></td><td>has machine</td><td>A production line contains this machine.</td><td><code>itm:Line1 mont:hasMachine itm:Doser</code></td></tr>
+<tr><td><code>mont:hasOutputArea</code></td><td>has output area</td><td>Area where objects leave the machine.</td><td><code>itm:Filler mont:hasOutputArea itm:FillerOut</code></td></tr>
+</table>
+<p><a href="../index.html">Back</a></p>

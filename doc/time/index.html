@@ -1,0 +1,24 @@
+<meta charset="utf-8"><style>body{font-family:sans-serif;max-width:60em;margin:2em auto}td,th{border:1px solid #ccc;padding:4px;text-align:left;vertical-align:top}table{border-collapse:collapse}</style>
+<h1>Module: time</h1>
+<p>Time is described with intervals and the 13 relations of Allen. Inverses and compositions are declared so that new relations are deduced.</p>
+<table><tr><th>Term</th><th>Label</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><code>allen:Instant</code></td><td>instant</td><td>A point in time.</td><td><code>itm:T0905 a allen:Instant</code></td></tr>
+<tr><td><code>allen:Interval</code></td><td>interval</td><td>A period of time.</td><td><code>itm:I_A1 a allen:Interval</code></td></tr>
+<tr><td><code>allen:after</code></td><td>after</td><td>Inverse of before.</td><td><code>itm:I_A3 allen:after itm:I_B1</code></td></tr>
+<tr><td><code>allen:before</code></td><td>before</td><td>The first interval ends before the other starts.</td><td><code>itm:I_A1 allen:before itm:I_B2</code></td></tr>
+<tr><td><code>allen:contains</code></td><td>contains</td><td>Inverse of during.</td><td><code>itm:I_Morning allen:contains itm:I_Pick</code></td></tr>
+<tr><td><code>allen:during</code></td><td>during</td><td>The first interval is strictly inside the other.</td><td><code>itm:I_A2 allen:during itm:I_Move1</code></td></tr>
+<tr><td><code>allen:equals</code></td><td>equals</td><td>Both intervals have the same start and end.</td><td><code>itm:I_Morning allen:equals itm:I_Morning</code></td></tr>
+<tr><td><code>allen:finishedBy</code></td><td>finished by</td><td>Inverse of finishes.</td><td><code>itm:I_A2 allen:finishedBy itm:I_B2</code></td></tr>
+<tr><td><code>allen:finishes</code></td><td>finishes</td><td>The first interval has the same end and starts later.</td><td><code>itm:I_C3 allen:finishes itm:I_Move3</code></td></tr>
+<tr><td><code>allen:instantInside</code></td><td>instant inside</td><td>The instant falls inside the interval.</td><td><code>itm:T0905 allen:instantInside itm:I_A2</code></td></tr>
+<tr><td><code>allen:intersects</code></td><td>intersects</td><td>The two intervals share some time.</td><td><code>deduced by the rules</code></td></tr>
+<tr><td><code>allen:meets</code></td><td>meets</td><td>The first interval ends exactly when the other starts.</td><td><code>itm:I_Move1 allen:meets itm:I_Release</code></td></tr>
+<tr><td><code>allen:metBy</code></td><td>met by</td><td>Inverse of meets.</td><td><code>itm:I_Move1 allen:metBy itm:I_Pick</code></td></tr>
+<tr><td><code>allen:overlappedBy</code></td><td>overlapped by</td><td>Inverse of overlaps.</td><td><code>itm:I_Move2 allen:overlappedBy itm:I_Move1</code></td></tr>
+<tr><td><code>allen:overlaps</code></td><td>overlaps</td><td>The first interval starts first and ends inside the other.</td><td><code>itm:I_Move1 allen:overlaps itm:I_Move2</code></td></tr>
+<tr><td><code>allen:precedes</code></td><td>precedes</td><td>The first interval is before or meets the second.</td><td><code>deduced by the rules</code></td></tr>
+<tr><td><code>allen:startedBy</code></td><td>started by</td><td>Inverse of starts.</td><td><code>itm:I_A2 allen:startedBy itm:I_B1</code></td></tr>
+<tr><td><code>allen:starts</code></td><td>starts</td><td>The first interval has the same start and ends earlier.</td><td><code>itm:I_A1 allen:starts itm:I_Move1</code></td></tr>
+</table>
+<p><a href="../index.html">Back</a></p>

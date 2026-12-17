@@ -1,0 +1,26 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix allen: <https://w3id.org/itm-krr/allen#> .
+@prefix rcc: <https://purl.org/region/rcc8/> .
+@prefix places: <https://w3id.org/itm-krr/places#> .
+@prefix cap: <http://purl.org/capability/ontology/> .
+@prefix mont: <http://purl.org/machine/ontology/> .
+@prefix ev: <https://w3id.org/itm-krr/events#> .
+@prefix itin: <https://w3id.org/itm-krr/itineraries#> .
+@prefix itm: <https://w3id.org/itm-krr/data/itmfactory#> .
+
+cap:Function a owl:Class ;
+    rdfs:label "function"@en ;
+    rdfs:comment "Something that can be triggered to produce an action."@en .
+cap:hasFunction a owl:ObjectProperty ;
+    rdfs:label "has function"@en ;
+    rdfs:comment "A system or tool can perform this function."@en ;
+    rdfs:range cap:Function .
+cap:subFunctionOf a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "sub function of"@en ;
+    rdfs:comment "The first function is a special case of the second."@en ;
+    rdfs:domain cap:Function ;
+    rdfs:range cap:Function .
+cap:hasFunction owl:propertyChainAxiom ( cap:hasFunction cap:subFunctionOf ) .

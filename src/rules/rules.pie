@@ -1,0 +1,551 @@
+Prefices
+{
+	rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+	rdfs: http://www.w3.org/2000/01/rdf-schema#
+	owl: http://www.w3.org/2002/07/owl#
+	allen: https://w3id.org/itm-krr/allen#
+	rcc: https://purl.org/region/rcc8/
+	places: https://w3id.org/itm-krr/places#
+	cap: http://purl.org/capability/ontology/
+	mont: http://purl.org/machine/ontology/
+	ev: https://w3id.org/itm-krr/events#
+	itin: https://w3id.org/itm-krr/itineraries#
+}
+
+Axioms
+{
+}
+
+Rules
+{
+	Id: subclass
+	// Type inheritance
+	  x <rdf:type> a
+	  a <rdfs:subClassOf> b
+	-------------------------------
+	  x <rdf:type> b
+
+	Id: subproperty
+	// Property inheritance
+	  x p y
+	  p <rdfs:subPropertyOf> q
+	-------------------------------
+	  x q y
+
+	Id: domain
+	// Type of the subject
+	  p <rdfs:domain> c
+	  x p y
+	-------------------------------
+	  x <rdf:type> c
+
+	Id: range
+	// Type of the object
+	  p <rdfs:range> c
+	  x p y
+	-------------------------------
+	  y <rdf:type> c
+
+	Id: inverse1
+	// Inverse relations
+	  p <owl:inverseOf> q
+	  x p y
+	-------------------------------
+	  y q x
+
+	Id: inverse2
+	// Inverse relations, other direction
+	  p <owl:inverseOf> q
+	  x q y
+	-------------------------------
+	  y p x
+
+	Id: symmetric
+	// Symmetric relations
+	  p <rdf:type> <owl:SymmetricProperty>
+	  x p y
+	-------------------------------
+	  y p x
+
+	Id: transitive
+	// Transitive relations
+	  p <rdf:type> <owl:TransitiveProperty>
+	  x p y
+	  y p z
+	-------------------------------
+	  x p z
+
+	Id: chain
+	// Composition tables (Allen, RCC8) and other property chains
+	  r <owl:propertyChainAxiom> l
+	  l <rdf:first> p
+	  l <rdf:rest> m
+	  m <rdf:first> q
+	  x p y
+	  y q z
+	-------------------------------
+	  x r z
+
+	// ----- Part 2: main compositions of Allen and RCC8 -----
+
+	Id: allen_before_before
+	// before then before gives before
+	  x <allen:before> y
+	  y <allen:before> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_before_meets
+	// before then meets gives before
+	  x <allen:before> y
+	  y <allen:meets> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_before_overlaps
+	// before then overlaps gives before
+	  x <allen:before> y
+	  y <allen:overlaps> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_before_starts
+	// before then starts gives before
+	  x <allen:before> y
+	  y <allen:starts> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_during_before
+	// during then before gives before
+	  x <allen:during> y
+	  y <allen:before> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_during_during
+	// during then during gives during
+	  x <allen:during> y
+	  y <allen:during> z
+	-------------------------------
+	  x <allen:during> z
+
+	Id: allen_during_finishes
+	// during then finishes gives during
+	  x <allen:during> y
+	  y <allen:finishes> z
+	-------------------------------
+	  x <allen:during> z
+
+	Id: allen_during_meets
+	// during then meets gives before
+	  x <allen:during> y
+	  y <allen:meets> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_during_starts
+	// during then starts gives during
+	  x <allen:during> y
+	  y <allen:starts> z
+	-------------------------------
+	  x <allen:during> z
+
+	Id: allen_finishes_before
+	// finishes then before gives before
+	  x <allen:finishes> y
+	  y <allen:before> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_finishes_during
+	// finishes then during gives during
+	  x <allen:finishes> y
+	  y <allen:during> z
+	-------------------------------
+	  x <allen:during> z
+
+	Id: allen_finishes_finishes
+	// finishes then finishes gives finishes
+	  x <allen:finishes> y
+	  y <allen:finishes> z
+	-------------------------------
+	  x <allen:finishes> z
+
+	Id: allen_finishes_meets
+	// finishes then meets gives meets
+	  x <allen:finishes> y
+	  y <allen:meets> z
+	-------------------------------
+	  x <allen:meets> z
+
+	Id: allen_finishes_starts
+	// finishes then starts gives during
+	  x <allen:finishes> y
+	  y <allen:starts> z
+	-------------------------------
+	  x <allen:during> z
+
+	Id: allen_meets_before
+	// meets then before gives before
+	  x <allen:meets> y
+	  y <allen:before> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_meets_meets
+	// meets then meets gives before
+	  x <allen:meets> y
+	  y <allen:meets> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_meets_overlaps
+	// meets then overlaps gives before
+	  x <allen:meets> y
+	  y <allen:overlaps> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_meets_starts
+	// meets then starts gives meets
+	  x <allen:meets> y
+	  y <allen:starts> z
+	-------------------------------
+	  x <allen:meets> z
+
+	Id: allen_overlaps_before
+	// overlaps then before gives before
+	  x <allen:overlaps> y
+	  y <allen:before> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_overlaps_meets
+	// overlaps then meets gives before
+	  x <allen:overlaps> y
+	  y <allen:meets> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_overlaps_starts
+	// overlaps then starts gives overlaps
+	  x <allen:overlaps> y
+	  y <allen:starts> z
+	-------------------------------
+	  x <allen:overlaps> z
+
+	Id: allen_starts_before
+	// starts then before gives before
+	  x <allen:starts> y
+	  y <allen:before> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_starts_during
+	// starts then during gives during
+	  x <allen:starts> y
+	  y <allen:during> z
+	-------------------------------
+	  x <allen:during> z
+
+	Id: allen_starts_finishes
+	// starts then finishes gives during
+	  x <allen:starts> y
+	  y <allen:finishes> z
+	-------------------------------
+	  x <allen:during> z
+
+	Id: allen_starts_meets
+	// starts then meets gives before
+	  x <allen:starts> y
+	  y <allen:meets> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_starts_starts
+	// starts then starts gives starts
+	  x <allen:starts> y
+	  y <allen:starts> z
+	-------------------------------
+	  x <allen:starts> z
+
+	Id: allen_before_contains
+	// before then contains gives before
+	  x <allen:before> y
+	  y <allen:contains> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_before_finishedBy
+	// before then finishedBy gives before
+	  x <allen:before> y
+	  y <allen:finishedBy> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_before_startedBy
+	// before then startedBy gives before
+	  x <allen:before> y
+	  y <allen:startedBy> z
+	-------------------------------
+	  x <allen:before> z
+
+	Id: allen_during_metBy
+	// during then metBy gives after
+	  x <allen:during> y
+	  y <allen:metBy> z
+	-------------------------------
+	  x <allen:after> z
+
+	Id: allen_finishes_metBy
+	// finishes then metBy gives after
+	  x <allen:finishes> y
+	  y <allen:metBy> z
+	-------------------------------
+	  x <allen:after> z
+
+	Id: allen_meets_startedBy
+	// meets then startedBy gives meets
+	  x <allen:meets> y
+	  y <allen:startedBy> z
+	-------------------------------
+	  x <allen:meets> z
+
+	Id: allen_after_finishes
+	// after then finishes gives after
+	  x <allen:after> y
+	  y <allen:finishes> z
+	-------------------------------
+	  x <allen:after> z
+
+	Id: allen_finishedBy_meets
+	// finishedBy then meets gives meets
+	  x <allen:finishedBy> y
+	  y <allen:meets> z
+	-------------------------------
+	  x <allen:meets> z
+
+	Id: allen_finishedBy_overlaps
+	// finishedBy then overlaps gives overlaps
+	  x <allen:finishedBy> y
+	  y <allen:overlaps> z
+	-------------------------------
+	  x <allen:overlaps> z
+
+	Id: allen_finishedBy_starts
+	// finishedBy then starts gives overlaps
+	  x <allen:finishedBy> y
+	  y <allen:starts> z
+	-------------------------------
+	  x <allen:overlaps> z
+
+	Id: rcc_dc_tppi
+	// dc then tppi gives dc
+	  x <rcc:dc> y
+	  y <rcc:tppi> z
+	-------------------------------
+	  x <rcc:dc> z
+
+	Id: rcc_dc_ntppi
+	// dc then ntppi gives dc
+	  x <rcc:dc> y
+	  y <rcc:ntppi> z
+	-------------------------------
+	  x <rcc:dc> z
+
+	Id: rcc_tpp_dc
+	// tpp then dc gives dc
+	  x <rcc:tpp> y
+	  y <rcc:dc> z
+	-------------------------------
+	  x <rcc:dc> z
+
+	Id: rcc_ntpp_dc
+	// ntpp then dc gives dc
+	  x <rcc:ntpp> y
+	  y <rcc:dc> z
+	-------------------------------
+	  x <rcc:dc> z
+
+	Id: rcc_ntpp_ec
+	// ntpp then ec gives dc
+	  x <rcc:ntpp> y
+	  y <rcc:ec> z
+	-------------------------------
+	  x <rcc:dc> z
+
+	Id: rcc_ec_ntppi
+	// ec then ntppi gives dc
+	  x <rcc:ec> y
+	  y <rcc:ntppi> z
+	-------------------------------
+	  x <rcc:dc> z
+
+	Id: rcc_tpp_ntpp
+	// tpp then ntpp gives ntpp
+	  x <rcc:tpp> y
+	  y <rcc:ntpp> z
+	-------------------------------
+	  x <rcc:ntpp> z
+
+	Id: rcc_ntpp_tpp
+	// ntpp then tpp gives ntpp
+	  x <rcc:ntpp> y
+	  y <rcc:tpp> z
+	-------------------------------
+	  x <rcc:ntpp> z
+
+	Id: rcc_ntpp_ntpp
+	// ntpp then ntpp gives ntpp
+	  x <rcc:ntpp> y
+	  y <rcc:ntpp> z
+	-------------------------------
+	  x <rcc:ntpp> z
+
+	Id: rcc_tppi_ntppi
+	// tppi then ntppi gives ntppi
+	  x <rcc:tppi> y
+	  y <rcc:ntppi> z
+	-------------------------------
+	  x <rcc:ntppi> z
+
+	Id: rcc_ntppi_tppi
+	// ntppi then tppi gives ntppi
+	  x <rcc:ntppi> y
+	  y <rcc:tppi> z
+	-------------------------------
+	  x <rcc:ntppi> z
+
+	Id: rcc_ntppi_ntppi
+	// ntppi then ntppi gives ntppi
+	  x <rcc:ntppi> y
+	  y <rcc:ntppi> z
+	-------------------------------
+	  x <rcc:ntppi> z
+
+	// ----- Part 3: rules about the factory -----
+
+	Id: interval_equals_itself
+	// Needed to compare a same interval
+	  i <rdf:type> <allen:Interval>
+	-------------------------------
+	  i <allen:equals> i
+
+	Id: region_equals_itself
+	// Needed to compare a same place
+	  p <rdf:type> <places:Place>
+	-------------------------------
+	  p <rcc:eq> p
+
+	Id: happened_before
+	// Order of events from the order of intervals
+	  a <rdf:type> <ev:Event>
+	  b <rdf:type> <ev:Event>
+	  a <ev:hasTime> i
+	  b <ev:hasTime> j
+	  i <allen:precedes> j
+	-------------------------------
+	  a <ev:happenedBefore> b
+
+	Id: release_follows_pick
+	// A release must come after a pick by the same robot of the same object
+	  p <rdf:type> <ev:Pick>
+	  s <rdf:type> <ev:Release>
+	  p <ev:actor> x
+	  s <ev:actor> x
+	  p <ev:object> o
+	  s <ev:object> o
+	  p <ev:happenedBefore> s
+	-------------------------------
+	  s <ev:followsPick> p
+
+	Id: move_transports
+	// A move between pick and release carries the object
+	  s <ev:followsPick> p
+	  p <ev:actor> x
+	  p <ev:object> o
+	  m <rdf:type> <ev:Move>
+	  m <ev:actor> x
+	  p <ev:happenedBefore> m
+	  m <ev:happenedBefore> s
+	-------------------------------
+	  m <ev:transports> o
+
+	Id: object_arrives
+	// The carried object reaches the destination
+	  m <ev:transports> o
+	  m <ev:destination> d
+	-------------------------------
+	  o <ev:arrivesAt> d
+
+	Id: object_available
+	// A released object is available where it was released
+	  s <rdf:type> <ev:Release>
+	  s <ev:object> o
+	  s <ev:atPlace> d
+	-------------------------------
+	  o <ev:availableAt> d
+
+	Id: machine_feeds
+	// A connection from an output area to an input area
+	  c <mont:connects> a
+	  c <mont:connects> b
+	  x <mont:hasOutputArea> a
+	  y <mont:hasInputArea> b
+	-------------------------------
+	  x <mont:feeds> y
+
+	Id: step_entity
+	// Each step locates the robot
+	  i <itin:followedBy> x
+	  i <itin:hasStep> s
+	-------------------------------
+	  s <ev:entity> x
+
+	Id: next_step_meets
+	// Consecutive steps meet in time
+	  a <itin:nextStep> b
+	  a <ev:hasTime> i
+	  b <ev:hasTime> j
+	-------------------------------
+	  i <allen:meets> j
+
+	Id: same_place
+	// Two robots at the same place at the same time
+	  x <rdf:type> <mont:Robot>
+	  y <rdf:type> <mont:Robot> [Constraint x != y]
+	  a <ev:entity> x
+	  b <ev:entity> y
+	  a <ev:atPlace> p
+	  b <ev:atPlace> q
+	  p <rcc:o> q
+	  a <ev:hasTime> i
+	  b <ev:hasTime> j
+	  i <allen:intersects> j
+	-------------------------------
+	  x <itin:samePlaceAs> y
+
+	Id: itineraries_cross
+	// Common space
+	  k <itin:hasStep> a
+	  l <itin:hasStep> b [Constraint k != l]
+	  a <ev:atPlace> p
+	  b <ev:atPlace> q
+	  p <rcc:o> q
+	-------------------------------
+	  k <itin:crosses> l
+
+	Id: itineraries_collide
+	// Common space at the same time
+	  k <itin:hasStep> a
+	  l <itin:hasStep> b [Constraint k != l]
+	  a <ev:atPlace> p
+	  b <ev:atPlace> q
+	  p <rcc:o> q
+	  a <ev:hasTime> i
+	  b <ev:hasTime> j
+	  i <allen:intersects> j
+	-------------------------------
+	  k <itin:collidesWith> l
+}

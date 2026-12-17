@@ -1,0 +1,75 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix allen: <https://w3id.org/itm-krr/allen#> .
+@prefix rcc: <https://purl.org/region/rcc8/> .
+@prefix places: <https://w3id.org/itm-krr/places#> .
+@prefix cap: <http://purl.org/capability/ontology/> .
+@prefix mont: <http://purl.org/machine/ontology/> .
+@prefix ev: <https://w3id.org/itm-krr/events#> .
+@prefix itin: <https://w3id.org/itm-krr/itineraries#> .
+@prefix itm: <https://w3id.org/itm-krr/data/itmfactory#> .
+
+mont:Machine a owl:Class ;
+    rdfs:label "machine"@en ;
+    rdfs:comment "A system that performs functions."@en .
+mont:Robot a owl:Class ;
+    rdfs:label "robot"@en ;
+    rdfs:comment "A programmable machine."@en ;
+    rdfs:subClassOf mont:Machine .
+mont:MobileRobot a owl:Class ;
+    rdfs:label "mobile robot"@en ;
+    rdfs:comment "A robot that can move."@en ;
+    rdfs:subClassOf mont:Robot .
+mont:Tool a owl:Class ;
+    rdfs:label "tool"@en ;
+    rdfs:comment "Equipment used by a machine."@en .
+mont:Workpiece a owl:Class ;
+    rdfs:label "workpiece"@en ;
+    rdfs:comment "An object being produced or carried."@en .
+mont:ProductionLine a owl:Class ;
+    rdfs:label "production line"@en ;
+    rdfs:comment "A sequence of machines."@en .
+mont:ConnectionPoint a owl:Class ;
+    rdfs:label "connection point"@en ;
+    rdfs:comment "A slot, port or area where a system can be connected."@en .
+mont:Connection a owl:Class ;
+    rdfs:label "connection"@en ;
+    rdfs:comment "A cable, conveyor or screw linking connection points."@en .
+mont:hasConnectionPoint a owl:ObjectProperty ;
+    rdfs:label "has connection point"@en ;
+    rdfs:comment "A system has this connection point."@en ;
+    rdfs:range mont:ConnectionPoint .
+mont:hasInputArea a owl:ObjectProperty ;
+    rdfs:label "has input area"@en ;
+    rdfs:comment "Area where objects enter the machine."@en ;
+    rdfs:domain mont:Machine ;
+    rdfs:subPropertyOf mont:hasConnectionPoint .
+mont:hasOutputArea a owl:ObjectProperty ;
+    rdfs:label "has output area"@en ;
+    rdfs:comment "Area where objects leave the machine."@en ;
+    rdfs:domain mont:Machine ;
+    rdfs:subPropertyOf mont:hasConnectionPoint .
+mont:connects a owl:ObjectProperty ;
+    rdfs:label "connects"@en ;
+    rdfs:comment "A connection is plugged into this connection point."@en ;
+    rdfs:domain mont:Connection ;
+    rdfs:range mont:ConnectionPoint .
+mont:feeds a owl:ObjectProperty ;
+    rdfs:label "feeds"@en ;
+    rdfs:comment "The second machine is directly downstream of the first."@en ;
+    rdfs:domain mont:Machine ;
+    rdfs:range mont:Machine .
+mont:hasMachine a owl:ObjectProperty ;
+    rdfs:label "has machine"@en ;
+    rdfs:comment "A production line contains this machine."@en ;
+    rdfs:domain mont:ProductionLine ;
+    rdfs:range mont:Machine .
+mont:equippedWith a owl:ObjectProperty ;
+    rdfs:label "equipped with"@en ;
+    rdfs:comment "A machine carries this tool."@en ;
+    rdfs:domain mont:Machine ;
+    rdfs:range mont:Tool .
+cap:hasFunction owl:propertyChainAxiom ( mont:equippedWith cap:hasFunction ) .
+cap:hasFunction owl:propertyChainAxiom ( mont:hasMachine cap:hasFunction ) .

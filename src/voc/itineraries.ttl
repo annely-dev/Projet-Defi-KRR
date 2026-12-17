@@ -1,0 +1,61 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix allen: <https://w3id.org/itm-krr/allen#> .
+@prefix rcc: <https://purl.org/region/rcc8/> .
+@prefix places: <https://w3id.org/itm-krr/places#> .
+@prefix cap: <http://purl.org/capability/ontology/> .
+@prefix mont: <http://purl.org/machine/ontology/> .
+@prefix ev: <https://w3id.org/itm-krr/events#> .
+@prefix itin: <https://w3id.org/itm-krr/itineraries#> .
+@prefix itm: <https://w3id.org/itm-krr/data/itmfactory#> .
+
+itin:Itinerary a owl:Class ;
+    rdfs:label "itinerary"@en ;
+    rdfs:comment "An ordered path followed by a robot."@en .
+itin:Step a owl:Class ;
+    rdfs:label "step"@en ;
+    rdfs:comment "A stay that is part of an itinerary."@en ;
+    rdfs:subClassOf ev:Stay .
+itin:followsItinerary a owl:ObjectProperty ;
+    rdfs:label "follows itinerary"@en ;
+    rdfs:comment "The move follows this path."@en ;
+    rdfs:domain ev:Move ;
+    rdfs:range itin:Itinerary .
+itin:followedBy a owl:ObjectProperty ;
+    rdfs:label "followed by"@en ;
+    rdfs:comment "Robot following the itinerary."@en ;
+    rdfs:domain itin:Itinerary ;
+    rdfs:range mont:MobileRobot .
+itin:hasStep a owl:ObjectProperty ;
+    rdfs:label "has step"@en ;
+    rdfs:comment "Step of the itinerary."@en ;
+    rdfs:domain itin:Itinerary ;
+    rdfs:range itin:Step .
+itin:nextStep a owl:ObjectProperty ;
+    rdfs:label "next step"@en ;
+    rdfs:comment "The following step."@en ;
+    rdfs:domain itin:Step ;
+    rdfs:range itin:Step .
+itin:order a owl:DatatypeProperty ;
+    rdfs:label "order"@en ;
+    rdfs:comment "Position of the step, starting at 1."@en ;
+    rdfs:domain itin:Step ;
+    rdfs:range xsd:integer .
+itin:samePlaceAs a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "same place as"@en ;
+    rdfs:comment "Two robots were at the same place at the same time."@en ;
+    rdfs:domain mont:Robot ;
+    rdfs:range mont:Robot .
+itin:crosses a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "crosses"@en ;
+    rdfs:comment "Two itineraries go through a common space."@en ;
+    rdfs:domain itin:Itinerary ;
+    rdfs:range itin:Itinerary .
+itin:collidesWith a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "collides with"@en ;
+    rdfs:comment "Two itineraries use a common space at the same time."@en ;
+    rdfs:domain itin:Itinerary ;
+    rdfs:range itin:Itinerary ;
+    rdfs:subPropertyOf itin:crosses .

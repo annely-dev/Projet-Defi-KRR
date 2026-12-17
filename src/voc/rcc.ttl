@@ -1,0 +1,91 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix allen: <https://w3id.org/itm-krr/allen#> .
+@prefix rcc: <https://purl.org/region/rcc8/> .
+@prefix places: <https://w3id.org/itm-krr/places#> .
+@prefix cap: <http://purl.org/capability/ontology/> .
+@prefix mont: <http://purl.org/machine/ontology/> .
+@prefix ev: <https://w3id.org/itm-krr/events#> .
+@prefix itin: <https://w3id.org/itm-krr/itineraries#> .
+@prefix itm: <https://w3id.org/itm-krr/data/itmfactory#> .
+
+rcc:Region a owl:Class ;
+    rdfs:label "region"@en ;
+    rdfs:comment "A part of space."@en .
+rcc:o a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "o"@en ;
+    rdfs:comment "The two regions share some space."@en ;
+    rdfs:domain rcc:Region ;
+    rdfs:range rcc:Region .
+rcc:partOf a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "part of"@en ;
+    rdfs:comment "The first region is inside the second."@en ;
+    rdfs:domain rcc:Region ;
+    rdfs:range rcc:Region .
+rcc:dc a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "dc"@en ;
+    rdfs:comment "Disconnected: no contact."@en ;
+    rdfs:domain rcc:Region ;
+    rdfs:range rcc:Region .
+rcc:ec a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "ec"@en ;
+    rdfs:comment "Externally connected: they only touch."@en ;
+    rdfs:domain rcc:Region ;
+    rdfs:range rcc:Region .
+rcc:po a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "po"@en ;
+    rdfs:comment "Partial overlap."@en ;
+    rdfs:domain rcc:Region ;
+    rdfs:range rcc:Region ;
+    rdfs:subPropertyOf rcc:o .
+rcc:eq a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "eq"@en ;
+    rdfs:comment "Same region."@en ;
+    rdfs:domain rcc:Region ;
+    rdfs:range rcc:Region ;
+    rdfs:subPropertyOf rcc:o .
+rcc:tpp a owl:ObjectProperty ;
+    rdfs:label "tpp"@en ;
+    rdfs:comment "Inside the other and touching its border."@en ;
+    rdfs:domain rcc:Region ;
+    rdfs:range rcc:Region ;
+    rdfs:subPropertyOf rcc:o, rcc:partOf .
+rcc:ntpp a owl:ObjectProperty ;
+    rdfs:label "ntpp"@en ;
+    rdfs:comment "Inside the other without touching its border."@en ;
+    rdfs:domain rcc:Region ;
+    rdfs:range rcc:Region ;
+    rdfs:subPropertyOf rcc:o, rcc:partOf .
+rcc:tppi a owl:ObjectProperty ;
+    rdfs:label "tppi"@en ;
+    rdfs:comment "Inverse of tpp."@en ;
+    rdfs:domain rcc:Region ;
+    rdfs:range rcc:Region ;
+    rdfs:subPropertyOf rcc:o ;
+    owl:inverseOf rcc:tpp .
+rcc:ntppi a owl:ObjectProperty ;
+    rdfs:label "ntppi"@en ;
+    rdfs:comment "Inverse of ntpp."@en ;
+    rdfs:domain rcc:Region ;
+    rdfs:range rcc:Region ;
+    rdfs:subPropertyOf rcc:o ;
+    owl:inverseOf rcc:ntpp .
+
+# Composition table: every pair whose result is a single relation
+rcc:dc owl:propertyChainAxiom ( rcc:eq rcc:dc ) .
+rcc:dc owl:propertyChainAxiom ( rcc:dc rcc:eq ) .
+rcc:ec owl:propertyChainAxiom ( rcc:eq rcc:ec ) .
+rcc:ec owl:propertyChainAxiom ( rcc:ec rcc:eq ) .
+rcc:po owl:propertyChainAxiom ( rcc:eq rcc:po ) .
+rcc:po owl:propertyChainAxiom ( rcc:po rcc:eq ) .
+rcc:tpp owl:propertyChainAxiom ( rcc:eq rcc:tpp ) .
+rcc:tpp owl:propertyChainAxiom ( rcc:tpp rcc:eq ) .
+rcc:tppi owl:propertyChainAxiom ( rcc:eq rcc:tppi ) .
+rcc:tppi owl:propertyChainAxiom ( rcc:tppi rcc:eq ) .
+rcc:ntpp owl:propertyChainAxiom ( rcc:eq rcc:ntpp ) .
+rcc:ntpp owl:propertyChainAxiom ( rcc:ntpp rcc:eq ) .
+rcc:ntppi owl:propertyChainAxiom ( rcc:eq rcc:ntppi ) .
+rcc:ntppi owl:propertyChainAxiom ( rcc:ntppi rcc:eq ) .
+rcc:eq owl:propertyChainAxiom ( rcc:eq rcc:eq ) .

@@ -1,0 +1,94 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix allen: <https://w3id.org/itm-krr/allen#> .
+@prefix rcc: <https://purl.org/region/rcc8/> .
+@prefix places: <https://w3id.org/itm-krr/places#> .
+@prefix cap: <http://purl.org/capability/ontology/> .
+@prefix mont: <http://purl.org/machine/ontology/> .
+@prefix ev: <https://w3id.org/itm-krr/events#> .
+@prefix itin: <https://w3id.org/itm-krr/itineraries#> .
+@prefix itm: <https://w3id.org/itm-krr/data/itmfactory#> .
+
+ev:Event a owl:Class ;
+    rdfs:label "event"@en ;
+    rdfs:comment "Something that happens during an interval."@en .
+ev:Action a owl:Class ;
+    rdfs:label "action"@en ;
+    rdfs:comment "An event performed by an actor."@en ;
+    rdfs:subClassOf ev:Event .
+ev:Move a owl:Class ;
+    rdfs:label "move"@en ;
+    rdfs:comment "An action moving a robot from a place to another."@en ;
+    rdfs:subClassOf ev:Action .
+ev:Pick a owl:Class ;
+    rdfs:label "pick"@en ;
+    rdfs:comment "A robot takes an object."@en ;
+    rdfs:subClassOf ev:Action .
+ev:Release a owl:Class ;
+    rdfs:label "release"@en ;
+    rdfs:comment "A robot lets an object go."@en ;
+    rdfs:subClassOf ev:Action .
+ev:Stay a owl:Class ;
+    rdfs:label "stay"@en ;
+    rdfs:comment "A period during which something remains at one place."@en .
+ev:hasTime a owl:ObjectProperty ;
+    rdfs:label "has time"@en ;
+    rdfs:comment "Interval of an event or stay."@en ;
+    rdfs:range allen:Interval .
+ev:atPlace a owl:ObjectProperty ;
+    rdfs:label "at place"@en ;
+    rdfs:comment "Place of an event or stay."@en ;
+    rdfs:range places:Place ;
+    rdfs:subPropertyOf ev:within .
+ev:within a owl:ObjectProperty ;
+    rdfs:label "within"@en ;
+    rdfs:comment "Place of an event or stay, including larger places around it."@en ;
+    rdfs:range places:Place .
+ev:within owl:propertyChainAxiom ( ev:within rcc:partOf ) .
+ev:entity a owl:ObjectProperty ;
+    rdfs:label "entity"@en ;
+    rdfs:comment "Who or what remains at the place."@en ;
+    rdfs:domain ev:Stay .
+ev:actor a owl:ObjectProperty ;
+    rdfs:label "actor"@en ;
+    rdfs:comment "Robot or machine doing the action."@en ;
+    rdfs:domain ev:Action ;
+    rdfs:range mont:Machine .
+ev:object a owl:ObjectProperty ;
+    rdfs:label "object"@en ;
+    rdfs:comment "Object handled by the action."@en ;
+    rdfs:domain ev:Action .
+ev:origin a owl:ObjectProperty ;
+    rdfs:label "origin"@en ;
+    rdfs:comment "Start place of a move."@en ;
+    rdfs:domain ev:Move ;
+    rdfs:range places:Place .
+ev:destination a owl:ObjectProperty ;
+    rdfs:label "destination"@en ;
+    rdfs:comment "End place of a move."@en ;
+    rdfs:domain ev:Move ;
+    rdfs:range places:Place .
+ev:happenedBefore a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "happened before"@en ;
+    rdfs:comment "The first event ended before the second started."@en ;
+    rdfs:domain ev:Event ;
+    rdfs:range ev:Event .
+ev:followsPick a owl:ObjectProperty ;
+    rdfs:label "follows pick"@en ;
+    rdfs:comment "Links a release to the earlier pick of the same object by the same robot."@en ;
+    rdfs:domain ev:Release ;
+    rdfs:range ev:Pick .
+ev:transports a owl:ObjectProperty ;
+    rdfs:label "transports"@en ;
+    rdfs:comment "The move carries this object."@en ;
+    rdfs:domain ev:Move .
+ev:arrivesAt a owl:ObjectProperty ;
+    rdfs:label "arrives at"@en ;
+    rdfs:comment "A carried object reaches this place."@en ;
+    rdfs:range places:Place .
+ev:availableAt a owl:ObjectProperty ;
+    rdfs:label "available at"@en ;
+    rdfs:comment "A released object can be picked again at this place."@en ;
+    rdfs:range places:Place .

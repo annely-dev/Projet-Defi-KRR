@@ -1,0 +1,215 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix allen: <https://w3id.org/itm-krr/allen#> .
+@prefix rcc: <https://purl.org/region/rcc8/> .
+@prefix places: <https://w3id.org/itm-krr/places#> .
+@prefix cap: <http://purl.org/capability/ontology/> .
+@prefix mont: <http://purl.org/machine/ontology/> .
+@prefix ev: <https://w3id.org/itm-krr/events#> .
+@prefix itin: <https://w3id.org/itm-krr/itineraries#> .
+@prefix itm: <https://w3id.org/itm-krr/data/itmfactory#> .
+
+# ----- Places (Espace Fauriel and IT'm Factory)
+itm:Fauriel a places:Building ;
+    rdfs:label "Espace Fauriel"@en .
+itm:Factory a places:Place ;
+    rdfs:label "IT'm Factory"@en ;
+    rcc:tpp itm:Fauriel .
+itm:VL10 a places:Workstation ;
+    rdfs:label "VL10 area"@en ;
+    rcc:ntpp itm:Factory ; rcc:ec itm:Aisle ; rcc:dc itm:DX10Area .
+itm:DX10Area a places:Workstation ;
+    rdfs:label "DX10 area"@en ;
+    rcc:ntpp itm:Factory ; rcc:ec itm:Aisle .
+itm:Aisle a places:Corridor ;
+    rdfs:label "Factory aisle"@en ;
+    rcc:ntpp itm:Factory ; rcc:eq itm:AgvLane ; rcc:po itm:SafetyZone .
+itm:AgvLane a places:Corridor ;
+    rdfs:label "AGV lane"@en .
+itm:SafetyZone a places:Place ;
+    rdfs:label "Safety zone"@en .
+itm:Store a places:Storage ;
+    rdfs:label "Storage area"@en ;
+    rcc:tpp itm:Factory .
+itm:Room224 a places:Room ;
+    rdfs:label "Room 224"@en ;
+    rcc:ntpp itm:Fauriel .
+itm:Corridor2F a places:Corridor ;
+    rdfs:label "2nd floor corridor"@en ;
+    rcc:ntpp itm:Fauriel ; rcc:ec itm:Room224 .
+itm:Stairs2F a places:Staircase ;
+    rdfs:label "2nd floor staircase"@en ;
+    rcc:tpp itm:Fauriel ; rcc:ec itm:Corridor2F .
+
+# ----- Functions
+itm:Carry a cap:Function ;
+    rdfs:label "Carry"@en .
+itm:Grasp a cap:Function ;
+    rdfs:label "Grasp"@en .
+itm:GraspSmall a cap:Function ;
+    rdfs:label "Grasp small parts"@en ;
+    cap:subFunctionOf itm:Grasp .
+itm:Dosing a cap:Function ;
+    rdfs:label "Dosing"@en .
+
+# ----- Machines and tools
+itm:Filler a mont:Machine ;
+    rdfs:label "Filling machine VL10"@en ;
+    mont:hasOutputArea itm:FillerOut ; cap:hasFunction itm:Dosing .
+itm:Doser a mont:Machine ;
+    rdfs:label "Dosing machine DX10"@en ;
+    mont:hasInputArea itm:DoserIn ; cap:hasFunction itm:Dosing .
+itm:FillerOut a mont:ConnectionPoint ;
+    rdfs:label "Output of VL10"@en .
+itm:DoserIn a mont:ConnectionPoint ;
+    rdfs:label "Input of DX10"@en .
+itm:Conveyor a mont:Connection ;
+    rdfs:label "Conveyor"@en ;
+    mont:connects itm:FillerOut, itm:DoserIn .
+itm:Line1 a mont:ProductionLine ;
+    rdfs:label "Line 1"@en ;
+    mont:hasMachine itm:Filler, itm:Doser .
+itm:Gripper a mont:Tool ;
+    rdfs:label "Gripper"@en ;
+    cap:hasFunction itm:GraspSmall .
+itm:Wrench a mont:Tool ;
+    rdfs:label "Torque wrench"@en .
+itm:Arm a mont:Robot ;
+    rdfs:label "Robotic arm"@en ;
+    cap:hasFunction itm:Grasp .
+itm:AGV1 a mont:MobileRobot ;
+    rdfs:label "AGV 1"@en ;
+    mont:equippedWith itm:Gripper ; cap:hasFunction itm:Carry .
+itm:AGV2 a mont:MobileRobot ;
+    rdfs:label "AGV 2"@en ;
+    cap:hasFunction itm:Carry .
+itm:Bot3 a mont:MobileRobot ;
+    rdfs:label "Robot 3"@en .
+itm:Part a mont:Workpiece ;
+    rdfs:label "Part A"@en .
+
+# ----- Time
+itm:T0905 a allen:Instant ; rdfs:label "09:05"@en ; allen:instantInside itm:I_A2 .
+itm:I_Morning a allen:Interval ; rdfs:label "Morning: 09:00 to 09:20"@en .
+itm:I_Start a allen:Interval ; rdfs:label "Start: 09:00 to 09:01"@en .
+itm:I_Pick a allen:Interval ; rdfs:label "Pick: 09:02 to 09:03"@en .
+itm:I_Move1 a allen:Interval ; rdfs:label "Move1: 09:03 to 09:07"@en .
+itm:I_Release a allen:Interval ; rdfs:label "Release: 09:07 to 09:08"@en .
+itm:I_Before1 a allen:Interval ; rdfs:label "Before1: 09:00 to 09:03"@en .
+itm:I_A1 a allen:Interval ; rdfs:label "A1: 09:03 to 09:04"@en .
+itm:I_A2 a allen:Interval ; rdfs:label "A2: 09:04 to 09:06"@en .
+itm:I_A3 a allen:Interval ; rdfs:label "A3: 09:06 to 09:07"@en .
+itm:I_Move2 a allen:Interval ; rdfs:label "Move2: 09:04 to 09:08"@en .
+itm:I_B1 a allen:Interval ; rdfs:label "B1: 09:04 to 09:05"@en .
+itm:I_B2 a allen:Interval ; rdfs:label "B2: 09:05 to 09:06"@en .
+itm:I_B3 a allen:Interval ; rdfs:label "B3: 09:06 to 09:08"@en .
+itm:I_Move3 a allen:Interval ; rdfs:label "Move3: 09:10 to 09:14"@en .
+itm:I_C1 a allen:Interval ; rdfs:label "C1: 09:10 to 09:11"@en .
+itm:I_C2 a allen:Interval ; rdfs:label "C2: 09:11 to 09:13"@en .
+itm:I_C3 a allen:Interval ; rdfs:label "C3: 09:13 to 09:14"@en .
+# Relations between intervals (checked against the times above)
+itm:I_Start allen:before itm:I_Pick .
+itm:I_Pick allen:meets itm:I_Move1 .
+itm:I_Move1 allen:meets itm:I_Release .
+itm:I_Pick allen:before itm:I_Release .
+itm:I_Before1 allen:finishedBy itm:I_Pick .
+itm:I_A2 allen:finishedBy itm:I_B2 .
+itm:I_A2 allen:startedBy itm:I_B1 .
+itm:I_A3 allen:after itm:I_B1 .
+itm:I_A3 allen:during itm:I_Morning .
+itm:I_A3 allen:starts itm:I_B3 .
+itm:I_A1 allen:before itm:I_B2 .
+itm:I_Before1 allen:starts itm:I_Morning .
+itm:I_A1 allen:starts itm:I_Move1 .
+itm:I_A2 allen:during itm:I_Move1 .
+itm:I_Pick allen:finishes itm:I_Before1 .
+itm:I_Start allen:starts itm:I_Before1 .
+itm:I_Start allen:starts itm:I_Morning .
+itm:I_Move2 allen:overlappedBy itm:I_Move1 .
+itm:I_Start allen:before itm:I_A1 .
+itm:I_C1 allen:starts itm:I_Move3 .
+itm:I_C3 allen:finishes itm:I_Move3 .
+itm:I_C2 allen:during itm:I_Move3 .
+itm:I_Move1 allen:overlaps itm:I_Move2 .
+itm:I_Move1 allen:metBy itm:I_Pick .
+itm:I_Morning allen:contains itm:I_Pick .
+itm:I_Morning allen:equals itm:I_Morning .
+itm:DX10Area rcc:tppi itm:DX10Zone .
+itm:Factory rcc:ntppi itm:VL10 .
+itm:DX10Zone a places:Place ;
+    rdfs:label "Zone at the border of DX10"@en ;
+    rcc:tpp itm:DX10Area .
+
+# ----- Events and actions
+itm:Startup a ev:Event ;
+    rdfs:label "Line startup"@en ;
+    ev:hasTime itm:I_Start ; ev:atPlace itm:Factory .
+itm:Pick1 a ev:Pick ;
+    rdfs:label "AGV1 picks part A"@en ;
+    ev:hasTime itm:I_Pick ; ev:actor itm:AGV1 ; ev:object itm:Part ; ev:atPlace itm:VL10 .
+itm:MoveAGV1 a ev:Move ;
+    rdfs:label "AGV1 goes to DX10"@en ;
+    ev:hasTime itm:I_Move1 ; ev:actor itm:AGV1 ; ev:origin itm:VL10 ; ev:destination itm:DX10Area ; itin:followsItinerary itm:Path1 .
+itm:Release1 a ev:Release ;
+    rdfs:label "AGV1 releases part A"@en ;
+    ev:hasTime itm:I_Release ; ev:actor itm:AGV1 ; ev:object itm:Part ; ev:atPlace itm:DX10Area .
+itm:MoveAGV2 a ev:Move ;
+    rdfs:label "AGV2 goes to VL10"@en ;
+    ev:hasTime itm:I_Move2 ; ev:actor itm:AGV2 ; ev:origin itm:DX10Area ; ev:destination itm:VL10 ; itin:followsItinerary itm:Path2 .
+itm:MoveBot3 a ev:Move ;
+    rdfs:label "Robot 3 goes to the stairs"@en ;
+    ev:hasTime itm:I_Move3 ; ev:actor itm:Bot3 ; ev:origin itm:Room224 ; ev:destination itm:Stairs2F ; itin:followsItinerary itm:Path3 .
+
+# ----- Stays
+itm:StayAGV1 a ev:Stay ;
+    rdfs:label "AGV1 at VL10"@en ;
+    ev:hasTime itm:I_Before1 ; ev:entity itm:AGV1 ; ev:atPlace itm:VL10 .
+itm:StayPart a ev:Stay ;
+    rdfs:label "Part at VL10"@en ;
+    ev:hasTime itm:I_Before1 ; ev:entity itm:Part ; ev:atPlace itm:VL10 .
+itm:StayArm a ev:Stay ;
+    rdfs:label "Arm at DX10Area"@en ;
+    ev:hasTime itm:I_Morning ; ev:entity itm:Arm ; ev:atPlace itm:DX10Area .
+itm:StayWrench a ev:Stay ;
+    rdfs:label "Wrench at DX10Area"@en ;
+    ev:hasTime itm:I_Morning ; ev:entity itm:Wrench ; ev:atPlace itm:DX10Area .
+
+# ----- Itineraries
+itm:Path1 a itin:Itinerary ;
+    rdfs:label "Path of AGV1"@en ;
+    itin:followedBy itm:AGV1 ; itin:hasStep itm:A1, itm:A2, itm:A3 .
+itm:A1 a itin:Step ;
+    rdfs:label "Step 1 of AGV1"@en ;
+    ev:hasTime itm:I_A1 ; itin:order 1 ; ev:atPlace itm:VL10 ; itin:nextStep itm:A2 .
+itm:A2 a itin:Step ;
+    rdfs:label "Step 2 of AGV1"@en ;
+    ev:hasTime itm:I_A2 ; itin:order 2 ; ev:atPlace itm:Aisle ; itin:nextStep itm:A3 .
+itm:A3 a itin:Step ;
+    rdfs:label "Step 3 of AGV1"@en ;
+    ev:hasTime itm:I_A3 ; itin:order 3 ; ev:atPlace itm:DX10Area .
+itm:Path2 a itin:Itinerary ;
+    rdfs:label "Path of AGV2"@en ;
+    itin:followedBy itm:AGV2 ; itin:hasStep itm:B1, itm:B2, itm:B3 .
+itm:B1 a itin:Step ;
+    rdfs:label "Step 1 of AGV2"@en ;
+    ev:hasTime itm:I_B1 ; itin:order 1 ; ev:atPlace itm:DX10Area ; itin:nextStep itm:B2 .
+itm:B2 a itin:Step ;
+    rdfs:label "Step 2 of AGV2"@en ;
+    ev:hasTime itm:I_B2 ; itin:order 2 ; ev:atPlace itm:Aisle ; itin:nextStep itm:B3 .
+itm:B3 a itin:Step ;
+    rdfs:label "Step 3 of AGV2"@en ;
+    ev:hasTime itm:I_B3 ; itin:order 3 ; ev:atPlace itm:VL10 .
+itm:Path3 a itin:Itinerary ;
+    rdfs:label "Path of Bot3"@en ;
+    itin:followedBy itm:Bot3 ; itin:hasStep itm:C1, itm:C2, itm:C3 .
+itm:C1 a itin:Step ;
+    rdfs:label "Step 1 of Bot3"@en ;
+    ev:hasTime itm:I_C1 ; itin:order 1 ; ev:atPlace itm:Room224 ; itin:nextStep itm:C2 .
+itm:C2 a itin:Step ;
+    rdfs:label "Step 2 of Bot3"@en ;
+    ev:hasTime itm:I_C2 ; itin:order 2 ; ev:atPlace itm:Corridor2F ; itin:nextStep itm:C3 .
+itm:C3 a itin:Step ;
+    rdfs:label "Step 3 of Bot3"@en ;
+    ev:hasTime itm:I_C3 ; itin:order 3 ; ev:atPlace itm:Stairs2F .

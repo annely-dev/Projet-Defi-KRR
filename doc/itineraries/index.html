@@ -1,0 +1,16 @@
+<meta charset="utf-8"><style>body{font-family:sans-serif;max-width:60em;margin:2em auto}td,th{border:1px solid #ccc;padding:4px;text-align:left;vertical-align:top}table{border-collapse:collapse}</style>
+<h1>Module: itineraries</h1>
+<p>An itinerary is a chain of steps. Comparing steps of two itineraries detects crossings and collisions.</p>
+<table><tr><th>Term</th><th>Label</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><code>itin:Itinerary</code></td><td>itinerary</td><td>An ordered path followed by a robot.</td><td><code>itm:Path1 a itin:Itinerary</code></td></tr>
+<tr><td><code>itin:Step</code></td><td>step</td><td>A stay that is part of an itinerary.</td><td><code>itm:A1 a itin:Step</code></td></tr>
+<tr><td><code>itin:collidesWith</code></td><td>collides with</td><td>Two itineraries use a common space at the same time.</td><td><code>deduced by the rules</code></td></tr>
+<tr><td><code>itin:crosses</code></td><td>crosses</td><td>Two itineraries go through a common space.</td><td><code>deduced by the rules</code></td></tr>
+<tr><td><code>itin:followedBy</code></td><td>followed by</td><td>Robot following the itinerary.</td><td><code>itm:Path1 itin:followedBy itm:AGV1</code></td></tr>
+<tr><td><code>itin:followsItinerary</code></td><td>follows itinerary</td><td>The move follows this path.</td><td><code>itm:MoveAGV1 itin:followsItinerary itm:Path1</code></td></tr>
+<tr><td><code>itin:hasStep</code></td><td>has step</td><td>Step of the itinerary.</td><td><code>itm:Path1 itin:hasStep itm:A1</code></td></tr>
+<tr><td><code>itin:nextStep</code></td><td>next step</td><td>The following step.</td><td><code>itm:A1 itin:nextStep itm:A2</code></td></tr>
+<tr><td><code>itin:order</code></td><td>order</td><td>Position of the step, starting at 1.</td><td><code>itm:A1 itin:order 1</code></td></tr>
+<tr><td><code>itin:samePlaceAs</code></td><td>same place as</td><td>Two robots were at the same place at the same time.</td><td><code>deduced by the rules</code></td></tr>
+</table>
+<p><a href="../index.html">Back</a></p>

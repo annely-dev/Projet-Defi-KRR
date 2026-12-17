@@ -1,0 +1,85 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX allen: <https://w3id.org/itm-krr/allen#>
+PREFIX rcc: <https://purl.org/region/rcc8/>
+PREFIX places: <https://w3id.org/itm-krr/places#>
+PREFIX cap: <http://purl.org/capability/ontology/>
+PREFIX mont: <http://purl.org/machine/ontology/>
+PREFIX ev: <https://w3id.org/itm-krr/events#>
+PREFIX itin: <https://w3id.org/itm-krr/itineraries#>
+PREFIX itm: <https://w3id.org/itm-krr/data/itmfactory#>
+
+# CQ1 Available tools in place P (here the factory) and when
+SELECT DISTINCT ?tool ?time WHERE {
+  ?s a ev:Stay ; ev:entity ?tool ; ev:within itm:Factory ; ev:hasTime ?time .
+  ?tool a mont:Tool .
+}
+
+# CQ2 Where was robot R at time t
+SELECT DISTINCT ?place WHERE {
+  ?s ev:entity itm:AGV1 ; ev:atPlace ?place ; ev:hasTime ?i .
+  itm:T0905 allen:instantInside ?i .
+}
+
+# CQ3 Events before robot R moved to place P
+SELECT DISTINCT ?event WHERE {
+  ?move a ev:Move ; ev:actor itm:AGV1 ; ev:destination itm:DX10Area .
+  ?event ev:happenedBefore ?move .
+}
+
+# CQ4 Places visited during a move
+SELECT ?n ?place WHERE {
+  itm:MoveBot3 itin:followsItinerary/itin:hasStep ?s .
+  ?s itin:order ?n ; ev:atPlace ?place .
+} ORDER BY ?n
+
+# CQ5 Machines that can do function F
+SELECT DISTINCT ?machine WHERE {
+  ?machine a mont:Machine ; cap:hasFunction itm:Grasp .
+}
+
+# CQ6 Robots at the same place at the same time
+SELECT ?r1 ?r2 WHERE {
+  ?r1 itin:samePlaceAs ?r2 .
+  FILTER(STR(?r1) < STR(?r2))
+}
+
+# Check1 Release without an earlier pick
+SELECT ?release WHERE {
+  ?release a ev:Release .
+  FILTER NOT EXISTS { ?release ev:followsPick ?p }
+}
+
+# Check2 Object picked twice without release in between
+SELECT ?pick1 ?pick2 WHERE {
+  ?pick1 a ev:Pick ; ev:object ?o ; ev:happenedBefore ?pick2 .
+  ?pick2 a ev:Pick ; ev:object ?o .
+  FILTER NOT EXISTS { ?r a ev:Release ; ev:object ?o . ?pick1 ev:happenedBefore ?r . ?r ev:happenedBefore ?pick2 }
+}
+
+# Check3 Itineraries that may collide
+SELECT ?a ?b WHERE {
+  ?a itin:collidesWith ?b .
+  FILTER(STR(?a) < STR(?b))
+}
+
+# Check4 Pick while robot or object is not at the pick place
+SELECT ?pick WHERE {
+  ?pick a ev:Pick ; ev:actor ?r ; ev:object ?o ; ev:atPlace ?p ; ev:hasTime ?t .
+  FILTER NOT EXISTS {
+    ?s1 ev:entity ?r ; ev:atPlace ?p ; ev:hasTime/allen:intersects ?t .
+    ?s2 ev:entity ?o ; ev:atPlace ?p ; ev:hasTime/allen:intersects ?t .
+  }
+}
+
+# Check5 Move whose path does not start at its origin or end at its destination
+SELECT DISTINCT ?move WHERE {
+  ?move ev:origin ?from ; ev:destination ?to ; itin:followsItinerary ?path .
+  ?path itin:hasStep ?first , ?last .
+  ?first itin:order 1 .
+  FILTER NOT EXISTS { ?last itin:nextStep ?n }
+  FILTER NOT EXISTS { ?first ev:atPlace ?from . ?last ev:atPlace ?to }
+}
+

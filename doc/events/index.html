@@ -1,0 +1,25 @@
+<meta charset="utf-8"><style>body{font-family:sans-serif;max-width:60em;margin:2em auto}td,th{border:1px solid #ccc;padding:4px;text-align:left;vertical-align:top}table{border-collapse:collapse}</style>
+<h1>Module: events</h1>
+<p>Events, actions and stays link time, places and actors.</p>
+<table><tr><th>Term</th><th>Label</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><code>ev:Action</code></td><td>action</td><td>An event performed by an actor.</td><td><code></code></td></tr>
+<tr><td><code>ev:Event</code></td><td>event</td><td>Something that happens during an interval.</td><td><code>itm:Startup a ev:Event</code></td></tr>
+<tr><td><code>ev:Move</code></td><td>move</td><td>An action moving a robot from a place to another.</td><td><code>itm:MoveAGV1 a ev:Move</code></td></tr>
+<tr><td><code>ev:Pick</code></td><td>pick</td><td>A robot takes an object.</td><td><code>itm:Pick1 a ev:Pick</code></td></tr>
+<tr><td><code>ev:Release</code></td><td>release</td><td>A robot lets an object go.</td><td><code>itm:Release1 a ev:Release</code></td></tr>
+<tr><td><code>ev:Stay</code></td><td>stay</td><td>A period during which something remains at one place.</td><td><code>itm:StayAGV1 a ev:Stay</code></td></tr>
+<tr><td><code>ev:actor</code></td><td>actor</td><td>Robot or machine doing the action.</td><td><code>itm:MoveAGV1 ev:actor itm:AGV1</code></td></tr>
+<tr><td><code>ev:arrivesAt</code></td><td>arrives at</td><td>A carried object reaches this place.</td><td><code>deduced by the rules</code></td></tr>
+<tr><td><code>ev:atPlace</code></td><td>at place</td><td>Place of an event or stay.</td><td><code>itm:A1 ev:atPlace itm:VL10</code></td></tr>
+<tr><td><code>ev:availableAt</code></td><td>available at</td><td>A released object can be picked again at this place.</td><td><code>deduced by the rules</code></td></tr>
+<tr><td><code>ev:destination</code></td><td>destination</td><td>End place of a move.</td><td><code>itm:MoveAGV1 ev:destination itm:DX10Area</code></td></tr>
+<tr><td><code>ev:entity</code></td><td>entity</td><td>Who or what remains at the place.</td><td><code>itm:StayAGV1 ev:entity itm:AGV1</code></td></tr>
+<tr><td><code>ev:followsPick</code></td><td>follows pick</td><td>Links a release to the earlier pick of the same object by the same robot.</td><td><code>deduced by the rules</code></td></tr>
+<tr><td><code>ev:happenedBefore</code></td><td>happened before</td><td>The first event ended before the second started.</td><td><code>deduced by the rules</code></td></tr>
+<tr><td><code>ev:hasTime</code></td><td>has time</td><td>Interval of an event or stay.</td><td><code>itm:A1 ev:hasTime itm:I_A1</code></td></tr>
+<tr><td><code>ev:object</code></td><td>object</td><td>Object handled by the action.</td><td><code>itm:Pick1 ev:object itm:Part</code></td></tr>
+<tr><td><code>ev:origin</code></td><td>origin</td><td>Start place of a move.</td><td><code>itm:MoveAGV1 ev:origin itm:VL10</code></td></tr>
+<tr><td><code>ev:transports</code></td><td>transports</td><td>The move carries this object.</td><td><code>deduced by the rules</code></td></tr>
+<tr><td><code>ev:within</code></td><td>within</td><td>Place of an event or stay, including larger places around it.</td><td><code>deduced by the rules</code></td></tr>
+</table>
+<p><a href="../index.html">Back</a></p>
